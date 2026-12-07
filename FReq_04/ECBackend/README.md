@@ -14,7 +14,7 @@
 <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License">
 </p>
 
-[Repository](../../README.md) · [Requirement 1](../../FReq_01/README.md) · [Requirements 2 and 3](../../FReq_02_03/README.md) · [Requirement 4](../README.md) · [Requirement 5](../../FReq_05/README.md)
+[Repository](../../README.md) · [Requirement 1](../../FReq_01/README.md) · [Requirements 2 and 3](../../FReq_02_03/README.md) · [Requirement 4](../README.md) · [Requirement 5](../../FReq_05/README.md) · [Requirement 6](../../FReq_06/README.md)
 
 [Documentation index](../docs/README.md) · [Architecture](../docs/architecture.md) · [Realtime](../docs/realtime.md) · [Reliability](../docs/reliability.md) · [Configuration](../docs/configuration.md) · [Docker](../docs/docker.md) · [Local set-up](../docs/local-setup.md) · [Testing](../docs/testing.md) · [Security](../docs/security.md) · [Compliance](../docs/compliance.md) · [Troubleshooting](../docs/troubleshooting.md) · [Verification status](../docs/verification-status.md)
 
@@ -749,4 +749,4 @@ Set the collection variable `mode` to `sync` or `async`. Log in once with a demo
 
 ## License
 
-This project is released under the [MIT License](../LICENSE). Copyright (c) 2026 Majd AlDakhoul.
+This project is released under the [MIT License](../LICENSE).
