@@ -6,8 +6,8 @@ const BASE = __ENV.BASE_URL || 'http://localhost:8000';
 const MODE = __ENV.MODE || 'async';
 const LABEL = __ENV.LABEL || `${MODE}-run`;
 const RESULTS_DIR = __ENV.RESULTS_DIR || '/results';
-const API = `${BASE}/api/v4/${MODE}`;
-const ADMIN = `${BASE}/api/v4/sync`;
+const API = `${BASE}/api/v5/${MODE}`;
+const ADMIN = `${BASE}/api/v5/sync`;
 
 const orderLatency = new Trend('latency_place_order', true);
 const created = new Counter('orders_created');

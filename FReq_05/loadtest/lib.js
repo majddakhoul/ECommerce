@@ -4,8 +4,8 @@ export const BASE = __ENV.BASE_URL || 'http://localhost:8000';
 export const MODE = __ENV.MODE || 'async';
 export const RESULTS_DIR = __ENV.RESULTS_DIR || '/results';
 export const INSTANCES = (__ENV.INSTANCES || 'app1,app2,app3').split(',').map((name) => name.trim()).filter((name) => name !== '');
-export const API = `${BASE}/api/v4/${MODE}`;
-export const SYNC = `${BASE}/api/v4/sync`;
+export const API = `${BASE}/api/v5/${MODE}`;
+export const SYNC = `${BASE}/api/v5/sync`;
 export const JSON_HEADERS = { 'Content-Type': 'application/json', Accept: 'application/json' };
 
 export function login(email, password) {

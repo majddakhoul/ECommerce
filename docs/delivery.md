@@ -2,7 +2,7 @@
 
 > Part of the [ECommerce](../README.md) repository. Back to the [documentation index](README.md).
 
-[Repository](../README.md) · [Documentation index](README.md) · [Environment setup](environment-setup.md) · [Requirement 1](requirement-1.md) · [Requirements 2 and 3](requirement-2-3.md) · [Requirement 4](requirement-4.md) · [Requirement 5](requirement-5.md) · [Commands](commands.md) · [Results](results.md) · [Troubleshooting](troubleshooting.md) · [Delivery](delivery.md)
+[Repository](../README.md) · [Documentation index](README.md) · [Environment setup](environment-setup.md) · [Requirement 1](requirement-1.md) · [Requirements 2 and 3](requirement-2-3.md) · [Requirement 4](requirement-4.md) · [Requirement 5](requirement-5.md) · [Requirement 6](requirement-6.md) · [Commands](commands.md) · [Results](results.md) · [Troubleshooting](troubleshooting.md) · [Delivery](delivery.md) · [Complete reference](complete-reference.md)
 
 How to publish the work, what to check before and what to hand in. The repository is `https://github.com/majddakhoul/ECommerce.git`. Work is published on the branch `checkout` and merged into `master` through a pull request, so that `master` always holds a finished requirement.
 
@@ -27,11 +27,11 @@ The second command must print nothing.
 php artisan test
 ```
 
-from `FReq_05/ECBackend`, and the stack with `docker compose up --build` from `FReq_05`, see [requirement-5.md](requirement-5.md).
+from `FReq_06/ECBackend`, and the stack with `docker compose up --build` from `FReq_06`, see [requirement-6.md](requirement-6.md).
 
-## Publish with the script
+## Publish
 
-The script `publish-requirement-5.ps1` makes one small commit per concern, on the branch `checkout`, and pushes it. It stops without committing anything when a `.env` file would be included.
+The delivery of requirement 6 is the set of files that belong in the repository, and nothing else. It contains no `.env`, no `node_modules`, no `vendor` and no build output.
 
 1. Clone the repository once, or open your existing clone:
 
@@ -39,25 +39,43 @@ The script `publish-requirement-5.ps1` makes one small commit per concern, on th
 git clone https://github.com/majddakhoul/ECommerce.git
 ```
 
-2. Copy the project files over the clone: the folder `FReq_05`, the folder `docs`, the file `.gitattributes`, and the files that changed in the other folders. Do not copy `.env` files. A zip that is built for delivery contains none.
-
-3. Put `publish-requirement-5.ps1` in the repository root, next to the folder `.git`, and from the root run:
+2. Create the branch for the work:
 
 ```powershell
-Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass
+git checkout -b checkout
+```
+
+3. Copy the delivered files over the clone, keeping the same relative paths. They are the folder `FReq_06`, the changes in `FReq_05` (the `v5` route group, the v5 Postman collection, the client and k6 base path) and the files of the folder `docs` and of the root `README.md`.
+
+4. Check that nothing secret is staged:
+
+```powershell
+git status --short
 ```
 
 ```powershell
-.\publish-requirement-5.ps1
+git ls-files | Select-String "(^|/)\.env$"
 ```
 
-4. Open the repository on GitHub, choose the branch `checkout`, and create a pull request into `master`.
+The second command must print nothing.
 
-Run the script from the repository root. It refuses to run elsewhere. If it stops with an error, read the line that names the git command that failed, fix it, and run the script again: commits that already exist are not repeated, because a step with nothing new to add is skipped.
+5. Commit in small steps and push:
 
-### Without the script
+```powershell
+git add -A
+```
 
-The same commits, one command at a time, are in `commit-sequence-5.md`, which is delivered together with the script. Run each block from the repository root.
+```powershell
+git commit -m "feat(observability): add metrics, alerts, structured logs and the admin alert page"
+```
+
+```powershell
+git push origin checkout
+```
+
+6. Open the repository on GitHub, choose the branch `checkout`, and create a pull request into `master`.
+
+The commit chain that was used while building the work, one concern per commit, can be replayed from a `git bundle` when one is delivered with the files.
 
 ## Commit messages
 
@@ -76,23 +94,23 @@ Examples: `feat(backend): add the atomic once guard for shared work`, `build(com
 
 ## Pull request
 
-Title: `Requirement 5: scalability and load distribution`. The body states what was added, how to run it, and the evidence:
+Title: `Requirement 6: monitoring and observability`. The body states what was added, how to run it, and the evidence:
 
 | Section | Content |
 | --- | --- |
-| What | Three instances and three workers behind nginx `least_conn`, one shared Redis, the atomic guard, the cart lock and the `X-Served-By` header |
-| Run | `docker compose up --build` from `FReq_05`, then the k6 commands of [requirement-5.md](requirement-5.md#prove-the-distribution) |
-| Evidence | The table of [results.md](results.md#requirement-5): 167 / 167 / 167, failover, 0 cart mismatches, 102 mails with 0 duplicates |
-| Not shown | The list in [results.md](results.md#not-demonstrated) |
+| What | Prometheus metrics, a provisioned Grafana dashboard, three alerts with reasons, delivery through the log, the admin page and optional Gmail and Telegram, JSON logs with one correlation id, masked secrets, routes `v5` and `v6`, Postman collections for requirements 5 and 6 |
+| Run | `docker compose up --build -d` from `FReq_06`, then the proof scripts of [requirement-6.md](requirement-6.md#prove-it) |
+| Evidence | The table of [results.md](results.md#requirement-6): 240 Laravel tests, 33 web tests, Go tests without network, static checks |
+| Not shown | The list in [results.md](results.md#requirement-6) and [verification-status.md](../FReq_06/docs/verification-status.md#requirement-6) |
 
 ## What to hand in
 
 | Item | Where |
 | --- | --- |
 | The repository link and the pull request | GitHub |
-| The documentation entry point | [docs/README.md](README.md) and [FReq_05/docs/README.md](../FReq_05/docs/README.md) |
-| The Postman collections | [FReq_05/ECBackend/postman](../FReq_05/ECBackend/postman) |
-| The k6 scripts and the result files | [FReq_05/loadtest](../FReq_05/loadtest/README.md) |
+| The documentation entry point | [docs/README.md](README.md) and [FReq_06/docs/README.md](../FReq_06/docs/README.md) |
+| The Postman collections | [FReq_06/ECBackend/postman](../FReq_06/ECBackend/postman) |
+| The k6 scripts and the result files | [FReq_06/loadtest](../FReq_06/loadtest/README.md) and [FReq_06/scripts](../FReq_06/scripts) |
 | Screenshots | Below |
 
 ## Screenshots
@@ -102,14 +120,12 @@ Take these from the running stack. They are the visible proof of the claims in [
 | Screenshot | How to get it |
 | --- | --- |
 | The stack healthy | `docker compose ps` |
-| Distribution of 500 requests | The table printed by `scale.js`, with 167 / 167 / 167 |
-| Failover | The table printed by `failover.ps1`, with `app2` lower |
-| Cart consistency | The end of `cart.js`, with `cart_mismatch` 0 |
-| Three consumers | RabbitMQ at `http://localhost:15672`, tab Queues, queue `emails` |
-| Mail audit | The line `messages: 102, distinct: 102, duplicated: 0` |
-| The mails | Mailpit at `http://localhost:8025` |
-| The web client | `http://localhost:5173` signed in as the administrator, with the pill "Live" in async mode |
-| Tests | `php artisan test` ending with 187 tests passed |
+| The dashboard under load | Grafana, `ECommerce - Is the system OK?`, during [proof 1](../FReq_06/docs/proofs.md#proof-1-load-with-the-dashboard) |
+| The alert | The admin page `/admin/alerts` and the end of proof 2 showing `PASS` |
+| The mail | The inbox, when Gmail is configured. Hide the address if the screenshot is shared |
+| One request traced | The end of proof 3 with four `found` lines, or the tracing dashboard |
+| No secret in the logs | The end of proof 4 with zero hits |
+| Tests | `php artisan test` ending with 240 tests passed |
 
 ## After the merge
 
