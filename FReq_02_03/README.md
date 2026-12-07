@@ -13,7 +13,7 @@
 <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License">
 </p>
 
-[Repository](../README.md) · [Requirement 1](../FReq_01/README.md) · [Requirements 2 and 3](README.md) · [Requirement 4](../FReq_04/README.md) · [Requirement 5](../FReq_05/README.md) · [Documentation hub](../docs/README.md)
+[Repository](../README.md) · [Requirement 1](../FReq_01/README.md) · [Requirements 2 and 3](README.md) · [Requirement 4](../FReq_04/README.md) · [Requirement 5](../FReq_05/README.md) · [Requirement 6](../FReq_06/README.md) · [Documentation hub](../docs/README.md)
 
 Part of the [ECommerce](../README.md) repository. Requirement 1 is [FReq_01](../FReq_01/README.md). This folder holds requirements 2 and 3 together, because requirement 3 builds directly on the service split of requirement 2: one platform, one Laravel API with the routes `/api/v1`, `/api/v2` and `/api/v3`, and one Go inventory service.
 
@@ -238,4 +238,4 @@ Measured on the local set-up (file cache, no replica): search 43.9 times faster 
 
 ## License
 
-This project is released under the [MIT License](../LICENSE). Copyright (c) 2026 Majd AlDakhoul.
+This project is released under the [MIT License](../LICENSE).
