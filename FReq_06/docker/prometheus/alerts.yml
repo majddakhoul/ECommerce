@@ -1,0 +1,58 @@
+groups:
+  - name: ecommerce-availability
+    rules:
+      - alert: ServiceDown
+        expr: up == 0
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.job }} ({{ $labels.instance }}) is not responding to scrapes"
+          description: >-
+            Prometheus scrapes every 5 seconds, so 30 seconds means six scrapes in a row
+            failed. One slow answer or a container that restarts in a few seconds does
+            not reach that, a stopped instance or service always does, and the logs of
+            the last minutes are still warm when somebody reads this.
+          reason_for_threshold: "30s = 6 missed scrapes at a 5s interval"
+
+  - name: ecommerce-errors
+    rules:
+      - alert: HighServerErrorRate
+        expr: >-
+          (
+            sum by (instance) (rate(ecommerce_http_server_errors_total[2m]))
+            /
+            sum by (instance) (rate(ecommerce_http_requests_total[2m]))
+          ) > 0.05
+          and
+          sum by (instance) (rate(ecommerce_http_requests_total[2m])) > 0.05
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "{{ $labels.instance }} answers more than 5% of its requests with a 5xx error"
+          description: >-
+            Under normal use this platform returns no 5xx at all, so a ratio above 5% for
+            a full minute means real customers are failing, not one retried request.
+            The second condition ignores an instance that receives fewer than 3 requests
+            per minute, where a single error would be 30% or more and would ring for
+            nothing.
+          reason_for_threshold: "5% for 1m, and at least 0.05 requests per second so a single error on an idle instance stays silent"
+
+  - name: ecommerce-queues
+    rules:
+      - alert: QueueBacklogGrowing
+        expr: sum(rabbitmq_queue_messages_ready) > 100
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "{{ $value }} messages are waiting in RabbitMQ and the workers are not taking them"
+          description: >-
+            Three workers take mail jobs as fast as the orders create them, so the ready
+            count normally stays close to zero. 100 is about one full run of the mail
+            audit in docs/load-testing.md (51 orders, 102 mails) waiting at the same
+            time, and 2 minutes without draining means the workers stopped or are
+            stuck, not that a burst is passing. Calibrate it against the real peak once
+            production traffic exists.
+          reason_for_threshold: "100 messages for 2m, about one whole mail audit left unconsumed"
