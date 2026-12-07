@@ -1,0 +1,52 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+alerting:
+  alertmanagers:
+    - static_configs:
+        - targets: ["alertmanager:9093"]
+
+rule_files:
+  - /etc/prometheus/alerts.yml
+
+scrape_configs:
+  - job_name: ecommerce-app1
+    static_configs:
+      - targets: ["app1:8000"]
+        labels:
+          instance: app1
+
+  - job_name: ecommerce-app2
+    static_configs:
+      - targets: ["app2:8000"]
+        labels:
+          instance: app2
+
+  - job_name: ecommerce-app3
+    static_configs:
+      - targets: ["app3:8000"]
+        labels:
+          instance: app3
+
+  - job_name: inventory-service
+    static_configs:
+      - targets: ["inventory-service:9100"]
+        labels:
+          instance: inventory-service
+
+  - job_name: rabbitmq
+    static_configs:
+      - targets: ["rabbitmq:15692"]
+        labels:
+          instance: rabbitmq
+
+  - job_name: alertmanager
+    static_configs:
+      - targets: ["alertmanager:9093"]
+        labels:
+          instance: alertmanager
+
+  - job_name: prometheus
+    static_configs:
+      - targets: ["localhost:9090"]
