@@ -14,9 +14,9 @@
 <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License">
 </p>
 
-A full-stack e-commerce application built in five requirements for the Web Applications course at Damascus University: a Laravel 12 REST API with a Flutter client (requirement 1), an independent Go inventory service reached over gRPC (requirement 2), a measured performance and caching layer (requirement 3), and asynchronous queues with real-time updates through RabbitMQ and Laravel Reverb, with a React web client (requirement 4), and horizontal scaling with three Laravel instances behind an nginx load balancer, shared state in Redis, and k6 proof of the distribution (requirement 5).
+A full-stack e-commerce application built in six requirements for the Web Applications course at Damascus University: a Laravel 12 REST API with a Flutter client (requirement 1), an independent Go inventory service reached over gRPC (requirement 2), a measured performance and caching layer (requirement 3), and asynchronous queues with real-time updates through RabbitMQ and Laravel Reverb, with a React web client (requirement 4), and horizontal scaling with three Laravel instances behind an nginx load balancer, shared state in Redis, and k6 proof of the distribution (requirement 5), and finally monitoring: metrics, a Grafana dashboard, alerts that reach the admin and optionally Gmail, and logs that let you follow one request through every part (requirement 6).
 
-[Requirement 1](FReq_01/README.md) · [Requirements 2 and 3](FReq_02_03/README.md) · [Requirement 4](FReq_04/README.md) · [Requirement 5](FReq_05/README.md) · [Backend, requirement 1](FReq_01/ECBackend/README.md) · [Flutter client](FReq_01/ECFrontend/README.md) · [Backend, requirements 2 and 3](FReq_02_03/ECBackend/README.md) · [Inventory service](FReq_02_03/ECInventory/README.md) · [Documentation index](FReq_02_03/docs/README.md) · [Verification status](FReq_02_03/docs/verification-status.md) · [Web client](FReq_04/ECWeb/README.md) · [Requirement 4 documentation](FReq_04/docs/README.md) · [Requirement 5 documentation](FReq_05/docs/README.md) · [Scaling](FReq_05/docs/scaling.md) · [Documentation hub](docs/README.md) · [Environment setup](docs/environment-setup.md) · [Ideas and design](docs/ideas-and-design.md) · [Problems and solutions](docs/problems-and-solutions.md) · [Commands](docs/commands.md) · [Results](docs/results.md)
+[Requirement 1](FReq_01/README.md) · [Requirements 2 and 3](FReq_02_03/README.md) · [Requirement 4](FReq_04/README.md) · [Requirement 5](FReq_05/README.md) · [Requirement 6](FReq_06/README.md) · [Backend, requirement 1](FReq_01/ECBackend/README.md) · [Flutter client](FReq_01/ECFrontend/README.md) · [Backend, requirements 2 and 3](FReq_02_03/ECBackend/README.md) · [Inventory service](FReq_02_03/ECInventory/README.md) · [Documentation index](FReq_02_03/docs/README.md) · [Verification status](FReq_02_03/docs/verification-status.md) · [Web client](FReq_04/ECWeb/README.md) · [Requirement 4 documentation](FReq_04/docs/README.md) · [Requirement 5 documentation](FReq_05/docs/README.md) · [Requirement 6 documentation](FReq_06/docs/README.md) · [Monitoring](FReq_06/docs/monitoring.md) · [Alerting](FReq_06/docs/alerting.md) · [Scaling](FReq_05/docs/scaling.md) · [Documentation hub](docs/README.md) · [Environment setup](docs/environment-setup.md) · [Ideas and design](docs/ideas-and-design.md) · [Problems and solutions](docs/problems-and-solutions.md) · [Commands](docs/commands.md) · [Results](docs/results.md)
 
 ---
 
@@ -63,6 +63,15 @@ ECommerce/
 │   ├── loadtest/
 │   ├── docker/nginx/
 │   └── docs/
+├── FReq_06/       Requirement 6: Prometheus, Grafana, Alertmanager, Loki, JSON logs, correlation id, admin alerts
+│   ├── ECBackend/
+│   ├── ECInventory/
+│   ├── ECWeb/
+│   ├── proto/
+│   ├── loadtest/
+│   ├── scripts/
+│   ├── docker/
+│   └── docs/
 ├── LICENSE        MIT
 └── README.md      this file
 ```
@@ -73,6 +82,7 @@ ECommerce/
 | `FReq_02_03` | 2. Communication between services, 3. Performance and caching | Laravel API with v1, v2 and v3, Go inventory service, gRPC contract, Redis cache, ETag, read replica, k6 measurements, Docker platform | [FReq_02_03/README.md](FReq_02_03/README.md) |
 | `FReq_04` | 4. Asynchronous queues and real-time | Laravel API with `/api/v4/sync` and `/api/v4/async`, RabbitMQ jobs and events, Laravel Reverb WebSocket, Go service publishing `stock.changed`, React client with an admin dashboard, k6 comparison, Docker platform | [FReq_04/README.md](FReq_04/README.md) |
 | `FReq_05` | 5. Scalability and load distribution | The platform of requirement 4 as three Laravel instances and three workers behind nginx 1.30.2 (`least_conn`), one shared Redis with locks, one-shot migration, `X-Served-By`, k6 tests for 500 requests over 2 minutes and for a stopped instance, Postman collections for requirements 4 and 5 | [FReq_05/README.md](FReq_05/README.md) |
+| `FReq_06` | 6. Monitoring and observability | The platform of requirement 5 with Prometheus metrics, a provisioned Grafana dashboard, three alerts delivered through the log, the admin page, Gmail and Telegram, JSON logs in Loki searchable by one correlation id, masked secrets, routes `/api/v5` and `/api/v6`, four proof scripts, Postman collections for requirements 5 and 6 | [FReq_06/README.md](FReq_06/README.md) |
 
 ---
 
@@ -148,6 +158,11 @@ Go inventory --stock.changed--> RabbitMQ --> Laravel consumer --> Reverb
 - k6 tests: 500 requests over 2 minutes counted per instance, cart consistency, duplicate mail audit, and a run that stops one instance in the middle.
 - Postman collections for requirements 4 and 5, and a table of every problem met with its cause and fix.
 
+**Requirement 6: Monitoring and observability**
+- Prometheus metrics from every Laravel instance, the Go service and RabbitMQ, and a Grafana dashboard that is provisioned from files with requests per instance, p95, 5xx errors and queue size.
+- Three alerts (queue full, 5xx rate, service down), each with the reason for its threshold, delivered through the application log and the admin page, and through Gmail or Telegram when the owner sets them in `.env`.
+- JSON logs in Loki, one correlation id from nginx to the worker, secrets masked before a line is written, and four proof scripts.
+
 ---
 
 ## Quick Start
@@ -194,6 +209,16 @@ docker compose up --build
 
 Fill in the empty secrets in `.env` first, see [docker.md](FReq_05/docs/docker.md#start). The client is on `http://localhost:5173` and the API, through nginx, on `http://localhost:8000`. Run the distribution test with `docker compose --profile tools run --rm k6 run /scripts/scale.js`. The Docker stack of requirement 5 has not been executed where it was written, see [verification-status.md](FReq_05/docs/verification-status.md).
 
+**Requirement 6 with Docker**
+
+```bash
+cd FReq_06
+cp .env.example .env
+docker compose up --build -d
+```
+
+Fill in the empty secrets in `.env` first, see [docker.md](FReq_06/docs/docker.md#start). Grafana is on `http://localhost:3000`, the admin alert page on `http://localhost:5173/admin/alerts`. The proofs are in [proofs.md](FReq_06/docs/proofs.md). The monitoring stack has not been started in the authoring environment, see [verification-status.md](FReq_06/docs/verification-status.md#requirement-6).
+
 **Flutter client**
 
 ```bash
@@ -221,7 +246,11 @@ The [documentation hub](docs/README.md) is the entry point. It explains how to i
 |---|---|
 | Where do I start? | [docs/README.md](docs/README.md) |
 | How do I install the tools? | [environment-setup.md](docs/environment-setup.md) |
-| How do I run requirement 1, 2 and 3, 4 or 5? | [requirement-1.md](docs/requirement-1.md), [requirement-2-3.md](docs/requirement-2-3.md), [requirement-4.md](docs/requirement-4.md), [requirement-5.md](docs/requirement-5.md) |
+| What are the environments, variables and ports? | [environments.md](docs/environments.md) |
+| What does each tool do? | [tools-reference.md](docs/tools-reference.md) |
+| What does each test prove and how do I run it? | [testing-guide.md](docs/testing-guide.md) |
+| Where are all operations, commands and results in one place? | [complete-reference.md](docs/complete-reference.md) |
+| How do I run requirement 1, 2 and 3, 4, 5 or 6? | [requirement-1.md](docs/requirement-1.md), [requirement-2-3.md](docs/requirement-2-3.md), [requirement-4.md](docs/requirement-4.md), [requirement-5.md](docs/requirement-5.md), [requirement-6.md](docs/requirement-6.md) |
 | Which command does what? | [commands.md](docs/commands.md) |
 | What was measured and what was not? | [results.md](docs/results.md) |
 | Something failed | [troubleshooting.md](docs/troubleshooting.md) |
@@ -244,6 +273,10 @@ The [documentation hub](docs/README.md) is the entry point. It explains how to i
 | How do three instances share work, and which problems appeared? | [scaling.md](FReq_05/docs/scaling.md) |
 | How do I run and read the 500-request test? | [load-testing.md](FReq_05/docs/load-testing.md) |
 | What was verified in requirement 5? | [verification-status.md](FReq_05/docs/verification-status.md) |
+| What is measured, and which alerts exist? | [monitoring.md](FReq_06/docs/monitoring.md), [alerting.md](FReq_06/docs/alerting.md) |
+| How do I trace one request through the logs? | [logging-and-tracing.md](FReq_06/docs/logging-and-tracing.md) |
+| How do I prove requirement 6? | [proofs.md](FReq_06/docs/proofs.md) |
+| What was verified in requirement 6? | [verification-status.md](FReq_06/docs/verification-status.md) |
 
 ---
 
@@ -271,4 +304,4 @@ The [documentation hub](docs/README.md) is the entry point. It explains how to i
 
 ## License
 
-This project is released under the [MIT License](LICENSE). Copyright (c) 2026 Majd AlDakhoul.
+This project is released under the [MIT License](LICENSE).
