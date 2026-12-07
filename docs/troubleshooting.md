@@ -1,6 +1,6 @@
 # Troubleshooting
 
-[Repository](../README.md) · [Documentation index](README.md) · [Environment setup](environment-setup.md) · [Ideas and design](ideas-and-design.md) · [Problems and solutions](problems-and-solutions.md) · [Requirement 1](requirement-1.md) · [Requirements 2 and 3](requirement-2-3.md) · [Requirement 4](requirement-4.md) · [Requirement 5](requirement-5.md) · [Commands](commands.md) · [Results](results.md) · [Troubleshooting](troubleshooting.md)
+[Repository](../README.md) · [Documentation index](README.md) · [Environment setup](environment-setup.md) · [Environments](environments.md) · [Tools reference](tools-reference.md) · [Testing guide](testing-guide.md) · [Ideas and design](ideas-and-design.md) · [Problems and solutions](problems-and-solutions.md) · [Requirement 1](requirement-1.md) · [Requirements 2 and 3](requirement-2-3.md) · [Requirement 4](requirement-4.md) · [Requirement 5](requirement-5.md) · [Requirement 6](requirement-6.md) · [Commands](commands.md) · [Results](results.md) · [Troubleshooting](troubleshooting.md) · [Complete reference](complete-reference.md)
 
 Problems met while setting up and running the project, with the cause and the fix. Each requirement also has a longer table next to its code: [requirements 2 and 3](../FReq_02_03/docs/troubleshooting.md), [requirement 4](../FReq_04/docs/troubleshooting.md) and [requirement 5](../FReq_05/docs/troubleshooting.md). The requirement 5 table is the most complete and covers everything the earlier ones do.
 
@@ -18,7 +18,7 @@ Problems met while setting up and running the project, with the cause and the fi
 | `protoc-gen-go: program not found or is not executable` | `%USERPROFILE%\go\bin` is not on the `PATH` | Add it, open a new PowerShell, and run `go install` for the two generators again |
 | `cannot be loaded because running scripts is disabled on this system` | PowerShell execution policy | `Set-ExecutionPolicy -Scope Process -ExecutionPolicy Bypass`, then run the script again. The setting lasts for the current window only |
 | `no configuration file provided: not found` | `docker compose` was run outside the stack folder | `cd` to the folder that holds `docker-compose.yml`, for example `D:\ECommerce\FReq_05` |
-| A script prints `bad interpreter` or `\r: command not found` | A shell script was checked out with Windows line endings | The repository sets `eol=lf` for scripts in [`.gitattributes`](../.gitattributes). Re-clone, or run `git add --renormalize .` and check the files out again |
+| A script prints `bad interpreter` or `\r: command not found` | A shell script was checked out with Windows line endings | The repository sets `eol=lf` for scripts in [`.gitattributes`](../.gitattributes). Obtain the files again so the line endings are restored, or convert the scripts to LF with an editor |
 | `composer` fails with `ext-sockets is missing` | The sockets extension is commented out in `php.ini` | Remove the semicolon in front of `extension=sockets`, open a new terminal |
 | `could not find driver` in the tests | `pdo_sqlite` or `pdo_mysql` is off | Enable the extension in `php.ini` |
 
@@ -79,9 +79,16 @@ Problems met while setting up and running the project, with the cause and the fi
 | `cart.js` reports `409 The cart is being updated` | Two changes for the same user at once, or a lock left by a crashed instance | Retry. The lock expires after `CART_LOCK_SECONDS` |
 | The first k6 run downloads for a while | The `grafana/k6` image is pulled once | Wait |
 
+## Monitoring and alerts
+
+| Symptom | Cause | Fix |
+| --- | --- | --- |
+| Grafana shows `No data` | Prometheus has not scraped yet, or a target is down | Open `http://localhost:9090/targets` and wait 15 seconds |
+| No alert after stopping a service | The rule needs 30 seconds and grouping adds up to 10 | Wait one minute, then check `http://localhost:9093` |
+| No mail arrives | One of the three Gmail variables is empty, or the app password is wrong | See [FReq_06 troubleshooting](../FReq_06/docs/troubleshooting.md#requirement-6) |
+
 ## Secrets
 
 | Symptom | Cause | Fix |
 | --- | --- | --- |
 | A secret was shared or committed | It is now known to others | Replace it: a new mail app password (and delete the old one), a new `APP_KEY`, a new `JWT_SECRET`, see [environment-setup.md](environment-setup.md#secrets). If it reached Git history, rewrite or discard that history, because deleting the file in a later commit does not remove it |
-| The publish script stops with `A .env file would be committed` | A `.env` is not ignored | Fix `.gitignore` and remove the file from the index with `git rm --cached` |
