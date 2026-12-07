@@ -12,7 +12,7 @@
 <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License">
 </p>
 
-[Repository](../../README.md) · [Requirement 1](../../FReq_01/README.md) · [Requirements 2 and 3](../../FReq_02_03/README.md) · [Requirement 4](../../FReq_04/README.md) · [Requirement 5](../README.md)
+[Repository](../../README.md) · [Requirement 1](../../FReq_01/README.md) · [Requirements 2 and 3](../../FReq_02_03/README.md) · [Requirement 4](../../FReq_04/README.md) · [Requirement 5](../README.md) · [Requirement 6](../../FReq_06/README.md)
 
 The visual identity comes from the Flutter client of requirement 1: the same palette, the same button, input, badge and card specifications, and the same letter-spaced brand header.
 
@@ -173,4 +173,4 @@ The tests are described in [testing.md](../docs/testing.md#react).
 
 ## License
 
-This project is released under the [MIT License](../../LICENSE). Copyright (c) 2026 Majd AlDakhoul.
+This project is released under the [MIT License](../../LICENSE).
