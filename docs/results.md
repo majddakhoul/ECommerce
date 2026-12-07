@@ -1,8 +1,8 @@
 # Results
 
-[Repository](../README.md) · [Documentation index](README.md) · [Environment setup](environment-setup.md) · [Ideas and design](ideas-and-design.md) · [Problems and solutions](problems-and-solutions.md) · [Requirement 1](requirement-1.md) · [Requirements 2 and 3](requirement-2-3.md) · [Requirement 4](requirement-4.md) · [Requirement 5](requirement-5.md) · [Commands](commands.md) · [Results](results.md) · [Troubleshooting](troubleshooting.md)
+[Repository](../README.md) · [Documentation index](README.md) · [Environment setup](environment-setup.md) · [Environments](environments.md) · [Tools reference](tools-reference.md) · [Testing guide](testing-guide.md) · [Ideas and design](ideas-and-design.md) · [Problems and solutions](problems-and-solutions.md) · [Requirement 1](requirement-1.md) · [Requirements 2 and 3](requirement-2-3.md) · [Requirement 4](requirement-4.md) · [Requirement 5](requirement-5.md) · [Requirement 6](requirement-6.md) · [Commands](commands.md) · [Results](results.md) · [Troubleshooting](troubleshooting.md) · [Complete reference](complete-reference.md)
 
-This page gathers every test result and measurement of the five requirements, says where each came from and what it does not prove. The per-requirement files with the full evidence are linked in each section.
+This page gathers every test result and measurement of the six requirements, says where each came from and what it does not prove. The per-requirement files with the full evidence are linked in each section.
 
 ## How to read the results
 
@@ -189,6 +189,24 @@ An earlier run used the `log` driver, so Mailpit received nothing (`messages: 0`
 | Flutter client against `/api/v2` and later | Not retested |
 | Throughput gain from three instances | Not claimed, because everything shared one machine |
 
+## Requirement 6
+
+Source: the test runs of the authoring environment, recorded in [verification-status.md](../FReq_06/docs/verification-status.md#requirement-6). No Docker stack was started, so there are no runtime figures yet.
+
+| Item | Result |
+| --- | --- |
+| Laravel suite | 240 tests, 860 assertions, passing |
+| Requirement 5 sources with the v5 routes | 193 tests, 707 assertions, passing |
+| Go tests without network (logging, metrics, events, service, config) | Passing with `-race` |
+| Web client | Type check, 33 tests and production build passing |
+| Compose file, dashboards, provisioning, Alertmanager renderer for five variable combinations | Resolved or parsed |
+| Load across three instances (proof 1) | 500 requests, 167, 167 and 166, no failure |
+| Alert delivery (proof 2) | `ServiceDown` firing at 10:18 PM and resolved at 10:19 PM in the admin page |
+| Correlation trace (proof 3) | One id in nginx, Laravel, Go and the worker |
+| No secret in the logs (proof 4) | Six control lines, zero lines with the password or the token |
+| Dashboard panels moving, queue alert, error-rate alert | Not observed. See [run-log.md](../FReq_06/docs/run-log.md#what-is-still-open) |
+| Gmail delivery | Not run |
+
 ## Reproduce a result
 
 | Result | How | Page |
@@ -198,3 +216,4 @@ An earlier run used the `log` driver, so Mailpit received nothing (`messages: 0`
 | Performance steps | [PERFORMANCE.md](../FReq_02_03/PERFORMANCE.md) | [requirement-2-3.md](requirement-2-3.md#performance-measurement) |
 | Distribution, failover, cart | `scale.js`, `failover.ps1`, `cart.js` | [requirement-5.md](requirement-5.md#prove-the-distribution) |
 | Mail audit | The six steps | [requirement-5.md](requirement-5.md#no-mail-is-delivered-twice) |
+| Dashboard, alert, trace, secrets | The four proof scripts | [requirement-6.md](requirement-6.md#prove-it) |
