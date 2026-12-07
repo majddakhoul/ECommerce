@@ -15,7 +15,7 @@
 <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License">
 </p>
 
-[Repository](../README.md) · [Requirement 1](../FReq_01/README.md) · [Requirements 2 and 3](../FReq_02_03/README.md) · [Requirement 4](README.md) · [Requirement 5](../FReq_05/README.md) · [Documentation hub](../docs/README.md)
+[Repository](../README.md) · [Requirement 1](../FReq_01/README.md) · [Requirements 2 and 3](../FReq_02_03/README.md) · [Requirement 4](README.md) · [Requirement 5](../FReq_05/README.md) · [Requirement 6](../FReq_06/README.md) · [Documentation hub](../docs/README.md)
 
 Part of the [ECommerce](../README.md) repository. Requirement 1 is [FReq_01](../FReq_01/README.md). Requirements 2 and 3 are [FReq_02_03](../FReq_02_03/README.md). This folder holds requirement 4, asynchronous queues and real-time updates, built on top of the platform of requirements 2 and 3: one Laravel API with the routes `/api/v1` to `/api/v4`, one Go inventory service, and a new React web client.
 
@@ -220,4 +220,4 @@ The complete list, including the exact limits of each check, is in [verification
 
 ## License
 
-This project is released under the [MIT License](../LICENSE). Copyright (c) 2026 Majd AlDakhoul.
+This project is released under the [MIT License](../LICENSE).
