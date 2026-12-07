@@ -6,13 +6,13 @@ const storage = (value: string | null) => ({ getItem: () => value, setItem: () =
 
 describe("config", () => {
   it("builds the versioned base path for each mode", () => {
-    expect(apiBaseFor("http://x", "sync")).toBe("http://x/api/v4/sync");
-    expect(apiBaseFor("http://x", "async")).toBe("http://x/api/v4/async");
+    expect(apiBaseFor("http://x", "sync")).toBe("http://x/api/v5/sync");
+    expect(apiBaseFor("http://x", "async")).toBe("http://x/api/v5/async");
   });
 
   it("defaults to async and trims trailing slashes", () => {
     const config = createConfig({ VITE_API_URL: "http://api.test///", VITE_REVERB_APP_KEY: "k" });
-    expect(config.apiBase).toBe("http://api.test/api/v4/async");
+    expect(config.apiBase).toBe("http://api.test/api/v5/async");
     expect(config.realtimeEnabled).toBe(true);
   });
 

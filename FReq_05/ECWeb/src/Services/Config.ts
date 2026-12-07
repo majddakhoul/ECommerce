@@ -32,7 +32,7 @@ export interface ModeStorage {
 
 export const MODE_STORAGE_KEY = "ecweb.api-mode";
 
-export const apiBaseFor = (origin: string, mode: ApiMode): string => `${origin}/api/v4/${mode}`;
+export const apiBaseFor = (origin: string, mode: ApiMode): string => `${origin}/api/v5/${mode}`;
 
 const safeGet = (storage: ModeStorage | undefined, key: string): string | null => {
   try {

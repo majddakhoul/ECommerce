@@ -86,11 +86,15 @@ Route::prefix('v3')->name('v3.')->group(function () use ($registerApiRoutes) {
     });
 });
 
-Route::prefix('v4')->name('v4.')->group(function () use ($registerApiRoutes) {
+$registerModes = function () use ($registerApiRoutes): void {
     Route::prefix('sync')->name('sync.')->middleware('processing:sync')->group(fn () => $registerApiRoutes());
 
     Route::prefix('async')->name('async.')->middleware('processing:async')->group(fn () => $registerApiRoutes());
-});
+};
+
+Route::prefix('v4')->name('v4.')->group($registerModes);
+
+Route::prefix('v5')->name('v5.')->group($registerModes);
 
 Route::fallback(function () {
     return response()->json([

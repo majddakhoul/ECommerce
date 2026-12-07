@@ -1,8 +1,8 @@
 {
   "info": {
-    "name": "ECommerce - Requirement 5 (scaling)",
+    "name": "ECommerce - Requirement 5 (v5)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Fifth requirement: three Laravel instances behind one nginx load balancer, shared MySQL, Redis, RabbitMQ, inventory service and web client. The API is the /api/v4/sync and /api/v4/async API of requirement 4, reached through nginx on baseUrl.\nEvery response carries X-Served-By with the name of the instance that served it. The folder 'Requirement 5 - Scaling and load distribution' proves that the instances are interchangeable.\nOrder of use: run 02. Login (admin) and 03. Login (user), then run the last folder, then open the Collection Runner on the folder and run it with 30 iterations to see the distribution."
+    "description": "Fifth requirement: three Laravel instances behind one nginx load balancer, shared MySQL, Redis, RabbitMQ, inventory service and web client. The API is the /api/v5/sync and /api/v5/async API of requirement 4, reached through nginx on baseUrl.\nEvery response carries X-Served-By with the name of the instance that served it. The folder 'Requirement 5 - Scaling and load distribution' proves that the instances are interchangeable.\nOrder of use: run 02. Login (admin) and 03. Login (user), then run the last folder, then open the Collection Runner on the folder and run it with 30 iterations to see the distribution."
   },
   "item": [
     {
@@ -23,13 +23,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/auth/register",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/auth/register",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "auth",
                 "register"
@@ -79,13 +79,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/auth/login",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/auth/login",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "auth",
                 "login"
@@ -137,13 +137,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/auth/login",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/auth/login",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "auth",
                 "login"
@@ -190,13 +190,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/auth/me",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/auth/me",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "auth",
                 "me"
@@ -219,13 +219,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/auth/me",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/auth/me",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "auth",
                 "me"
@@ -257,13 +257,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/auth/password",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/auth/password",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "auth",
                 "password"
@@ -306,13 +306,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/auth/refresh",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/auth/refresh",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "auth",
                 "refresh"
@@ -345,13 +345,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/auth/logout",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/auth/logout",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "auth",
                 "logout"
@@ -375,13 +375,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/users?search=&role=&is_active=1&per_page=15",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/users?search=&role=&is_active=1&per_page=15",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "users"
               ],
@@ -418,13 +418,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/users/1",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/users/1",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "users",
                 "1"
@@ -448,13 +448,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/users",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/users",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "users"
               ]
@@ -486,13 +486,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/users/2",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/users/2",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "users",
                 "2"
@@ -521,13 +521,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/users/2",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/users/2",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "users",
                 "2"
@@ -547,13 +547,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/users/2/unlock",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/users/2/unlock",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "users",
                 "2",
@@ -578,13 +578,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/users/2/roles",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/users/2/roles",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "users",
                 "2",
@@ -614,13 +614,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/users/2/roles/1",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/users/2/roles/1",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "users",
                 "2",
@@ -647,13 +647,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/roles",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/roles",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "roles"
               ]
@@ -675,13 +675,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/roles",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/roles",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "roles"
               ]
@@ -709,13 +709,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/roles/3",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/roles/3",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "roles",
                 "3"
@@ -734,13 +734,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/roles/3/users",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/roles/3/users",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "roles",
                 "3",
@@ -764,13 +764,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/roles/3",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/roles/3",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "roles",
                 "3"
@@ -799,13 +799,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/roles/3",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/roles/3",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "roles",
                 "3"
@@ -830,13 +830,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/products?search=&category=&in_stock=&per_page=15",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/products?search=&category=&in_stock=&per_page=15",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "products"
               ],
@@ -885,13 +885,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/products/categories",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/products/categories",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "products",
                 "categories"
@@ -911,13 +911,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/products/1",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/products/1",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "products",
                 "1"
@@ -937,13 +937,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/products",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/products",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "products"
               ]
@@ -1002,13 +1002,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/products/1",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/products/1",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "products",
                 "1"
@@ -1053,13 +1053,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/products/1",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/products/1",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "products",
                 "1"
@@ -1084,13 +1084,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/cart",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/cart",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "cart"
               ]
@@ -1125,13 +1125,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/cart/items",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/cart/items",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "cart",
                 "items"
@@ -1175,13 +1175,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/cart/items/1",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/cart/items/1",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "cart",
                 "items",
@@ -1211,13 +1211,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/cart/items/1",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/cart/items/1",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "cart",
                 "items",
@@ -1238,13 +1238,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/cart",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/cart",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "cart"
               ]
@@ -1263,13 +1263,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/cart/checkout",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/cart/checkout",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "cart",
                 "checkout"
@@ -1294,13 +1294,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/orders?status=&user_id=&per_page=15",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/orders?status=&user_id=&per_page=15",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "orders"
               ],
@@ -1333,13 +1333,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/orders/my?status=&per_page=15",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/orders/my?status=&per_page=15",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "orders",
                 "my"
@@ -1384,13 +1384,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/orders",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/orders",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "orders"
               ]
@@ -1418,13 +1418,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/orders/1",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/orders/1",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "orders",
                 "1"
@@ -1448,13 +1448,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/orders/1/status",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/orders/1/status",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "orders",
                 "1",
@@ -1484,13 +1484,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/orders/1/cancel",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/orders/1/cancel",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "orders",
                 "1",
@@ -1511,13 +1511,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/orders/1",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/orders/1",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "orders",
                 "1"
@@ -1546,13 +1546,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/products?per_page=1",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/products?per_page=1",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "products?per_page=1"
               ]
@@ -1586,13 +1586,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/orders",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/orders",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "orders"
               ]
@@ -1804,13 +1804,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/products?per_page=1",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/products?per_page=1",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "products"
               ],
@@ -1860,13 +1860,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/auth/login",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/auth/login",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "auth",
                 "login"
@@ -1918,13 +1918,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/cart",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/cart",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "cart"
               ]
@@ -1958,13 +1958,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/cart/items",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/cart/items",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "cart",
                 "items"
@@ -2010,13 +2010,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/cart",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/cart",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "cart"
               ]
@@ -2053,13 +2053,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/cart/items/1",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/cart/items/1",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "cart",
                 "items",
@@ -2105,13 +2105,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/cart",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/cart",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "cart"
               ]
@@ -2146,13 +2146,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/orders",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/orders",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "orders"
               ]
@@ -2197,13 +2197,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/orders/my?per_page=15",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/orders/my?per_page=15",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "orders",
                 "my"
@@ -2414,13 +2414,13 @@
               }
             ],
             "url": {
-              "raw": "{{baseUrl}}/api/v4/{{mode}}/products?per_page=1",
+              "raw": "{{baseUrl}}/api/v5/{{mode}}/products?per_page=1",
               "host": [
                 "{{baseUrl}}"
               ],
               "path": [
                 "api",
-                "v4",
+                "v5",
                 "{{mode}}",
                 "products"
               ],
@@ -2542,7 +2542,7 @@
           "const mode = pm.collectionVariables.get('mode');",
           "const base = pm.collectionVariables.get('baseUrl');",
           "const toLoadBalancer = pm.request.url.toString().indexOf(base) === 0;",
-          "if (toLoadBalancer && pm.request.url.getPath().indexOf('/api/v4/') === 0) {",
+          "if (toLoadBalancer && pm.request.url.getPath().indexOf('/api/v5/') === 0) {",
           "    pm.test('processing mode header matches the path', () => pm.expect(pm.response.headers.get('X-Processing-Mode')).to.eql(mode));",
           "}",
           "if (toLoadBalancer && pm.request.url.getPath().indexOf('/api/') === 0) {",
