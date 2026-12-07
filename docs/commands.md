@@ -1,6 +1,6 @@
 # Commands
 
-[Repository](../README.md) · [Documentation index](README.md) · [Environment setup](environment-setup.md) · [Ideas and design](ideas-and-design.md) · [Problems and solutions](problems-and-solutions.md) · [Requirement 1](requirement-1.md) · [Requirements 2 and 3](requirement-2-3.md) · [Requirement 4](requirement-4.md) · [Requirement 5](requirement-5.md) · [Commands](commands.md) · [Results](results.md) · [Troubleshooting](troubleshooting.md)
+[Repository](../README.md) · [Documentation index](README.md) · [Environment setup](environment-setup.md) · [Environments](environments.md) · [Tools reference](tools-reference.md) · [Testing guide](testing-guide.md) · [Ideas and design](ideas-and-design.md) · [Problems and solutions](problems-and-solutions.md) · [Requirement 1](requirement-1.md) · [Requirements 2 and 3](requirement-2-3.md) · [Requirement 4](requirement-4.md) · [Requirement 5](requirement-5.md) · [Requirement 6](requirement-6.md) · [Commands](commands.md) · [Results](results.md) · [Troubleshooting](troubleshooting.md) · [Complete reference](complete-reference.md)
 
 Every command of the project, grouped by task. The sentence above each block names the folder to run it from. The explanation of each command is on the page of its requirement.
 
@@ -29,7 +29,7 @@ docker run --rm php:8.3-cli php -r "echo base64_encode(random_bytes(32)), PHP_EO
 
 ## Docker stacks
 
-From the folder of the requirement: `FReq_01/ECBackend`, `FReq_02_03`, `FReq_04` or `FReq_05`.
+From the folder of the requirement: `FReq_01/ECBackend`, `FReq_02_03`, `FReq_04`, `FReq_05` or `FReq_06`.
 
 ```powershell
 Copy-Item .env.example .env
@@ -363,6 +363,24 @@ From `FReq_05`, with a token in `$token`:
 ```powershell
 1..12 | ForEach-Object { (Invoke-WebRequest http://localhost:8000/api/v4/async/products -Headers @{Authorization="Bearer $token"}).Headers['X-Served-By'] }
 ```
+
+## Monitoring and proofs
+
+From `FReq_06`. The explanation of every command is in [FReq_06/docs/commands.md](../FReq_06/docs/commands.md).
+
+```powershell
+docker compose up --build -d
+```
+
+```powershell
+.\scripts\proof-2-trigger-down-alert.ps1
+```
+
+```powershell
+docker compose exec alertmanager cat /tmp/alertmanager.yml
+```
+
+The first starts the platform with Prometheus, Alertmanager, Grafana, Loki and Alloy. The second stops `app2`, waits for the alert and starts it again. The third shows the configuration that Alertmanager rendered from `.env`, which contains the credentials you supplied, so do not paste it anywhere.
 
 ## Addresses
 

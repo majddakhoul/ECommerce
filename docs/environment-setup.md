@@ -1,6 +1,6 @@
 # Environment setup
 
-[Repository](../README.md) · [Documentation index](README.md) · [Environment setup](environment-setup.md) · [Ideas and design](ideas-and-design.md) · [Problems and solutions](problems-and-solutions.md) · [Requirement 1](requirement-1.md) · [Requirements 2 and 3](requirement-2-3.md) · [Requirement 4](requirement-4.md) · [Requirement 5](requirement-5.md) · [Commands](commands.md) · [Results](results.md) · [Troubleshooting](troubleshooting.md)
+[Repository](../README.md) · [Documentation index](README.md) · [Environment setup](environment-setup.md) · [Environments](environments.md) · [Tools reference](tools-reference.md) · [Testing guide](testing-guide.md) · [Ideas and design](ideas-and-design.md) · [Problems and solutions](problems-and-solutions.md) · [Requirement 1](requirement-1.md) · [Requirements 2 and 3](requirement-2-3.md) · [Requirement 4](requirement-4.md) · [Requirement 5](requirement-5.md) · [Requirement 6](requirement-6.md) · [Commands](commands.md) · [Results](results.md) · [Troubleshooting](troubleshooting.md) · [Complete reference](complete-reference.md)
 
 This page lists every tool the project can use, which requirement needs it, how to install it on Windows and the command that proves it works. Install only what the way you chose to run the project needs.
 
@@ -170,18 +170,23 @@ ngrok http 8000
 
 The Docker stacks publish these host ports. Two stacks that share a port cannot run at the same time.
 
-| Port | Requirement 1 | Requirements 2 and 3 | Requirement 4 | Requirement 5 |
-| --- | --- | --- | --- | --- |
-| 8000 | API | API | API | nginx, the entry point |
-| 5173 | none | none | Web client | Web client |
-| 8080 | phpMyAdmin | phpMyAdmin | Reverb | Reverb |
-| 3307 | API database | API database | API database | API database |
-| 3308 | none | Inventory database | Inventory database | Inventory database |
-| 3309 | none | Read replica | none | none |
-| 6379 | none | Redis | Redis | Redis |
-| 5672 and 15672 | none | none | RabbitMQ and its interface | RabbitMQ and its interface |
-| 50051 | none | gRPC inventory | gRPC inventory | gRPC inventory |
-| 8025 | none | none | Mailpit, profile `mail` | Mailpit, profile `mail` |
+| Port | Requirement 1 | Requirements 2 and 3 | Requirement 4 | Requirement 5 | Requirement 6 |
+| --- | --- | --- | --- | --- | --- |
+| 8000 | API | API | API | nginx, the entry point | nginx, the entry point |
+| 5173 | none | none | Web client | Web client | Web client |
+| 8080 | phpMyAdmin | phpMyAdmin | Reverb | Reverb | Reverb |
+| 3307 | API database | API database | API database | API database | API database |
+| 3308 | none | Inventory database | Inventory database | Inventory database | Inventory database |
+| 3309 | none | Read replica | none | none | none |
+| 6379 | none | Redis | Redis | Redis | Redis |
+| 5672 and 15672 | none | none | RabbitMQ and its interface | RabbitMQ and its interface | RabbitMQ and its interface |
+| 50051 | none | gRPC inventory | gRPC inventory | gRPC inventory | gRPC inventory |
+| 8025 | none | none | Mailpit, profile `mail` | Mailpit, profile `mail` | Mailpit, profile `mail` |
+| 3000 | none | none | none | none | Grafana |
+| 9090 | none | none | none | none | Prometheus |
+| 9093 | none | none | none | none | Alertmanager |
+| 3100 | none | none | none | none | Loki |
+| 15692 | none | none | none | none | RabbitMQ metrics |
 
 Stop one stack before starting another:
 
