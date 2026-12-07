@@ -13,7 +13,7 @@
 <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License">
 </p>
 
-[Repository](../../README.md) · [Requirement 1](../../FReq_01/README.md) · [Requirements 2 and 3](../README.md) · [Requirement 4](../../FReq_04/README.md) · [Requirement 5](../../FReq_05/README.md)
+[Repository](../../README.md) · [Requirement 1](../../FReq_01/README.md) · [Requirements 2 and 3](../README.md) · [Requirement 4](../../FReq_04/README.md) · [Requirement 5](../../FReq_05/README.md) · [Requirement 6](../../FReq_06/README.md)
 
 Requirement 4 adds an optional metadata header and an event contract, see [FReq_04/proto/README.md](../../FReq_04/proto/README.md).
 
@@ -79,4 +79,4 @@ Laravel logs every failure with the call name and the code. An insufficient quan
 
 ## License
 
-This project is released under the [MIT License](../../LICENSE). Copyright (c) 2026 Majd AlDakhoul.
+This project is released under the [MIT License](../../LICENSE).
