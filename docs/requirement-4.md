@@ -1,6 +1,6 @@
 # Requirement 4: queues and real-time updates
 
-[Repository](../README.md) · [Documentation index](README.md) · [Environment setup](environment-setup.md) · [Ideas and design](ideas-and-design.md) · [Problems and solutions](problems-and-solutions.md) · [Requirement 1](requirement-1.md) · [Requirements 2 and 3](requirement-2-3.md) · [Requirement 4](requirement-4.md) · [Requirement 5](requirement-5.md) · [Commands](commands.md) · [Results](results.md) · [Troubleshooting](troubleshooting.md)
+[Repository](../README.md) · [Documentation index](README.md) · [Environment setup](environment-setup.md) · [Environments](environments.md) · [Tools reference](tools-reference.md) · [Testing guide](testing-guide.md) · [Ideas and design](ideas-and-design.md) · [Problems and solutions](problems-and-solutions.md) · [Requirement 1](requirement-1.md) · [Requirements 2 and 3](requirement-2-3.md) · [Requirement 4](requirement-4.md) · [Requirement 5](requirement-5.md) · [Requirement 6](requirement-6.md) · [Commands](commands.md) · [Results](results.md) · [Troubleshooting](troubleshooting.md) · [Complete reference](complete-reference.md)
 
 Requirement 4 lives in [FReq_04](../FReq_04/README.md). It adds asynchronous work and live updates on top of [requirements 2 and 3](requirement-2-3.md): order mail and broadcasts become RabbitMQ jobs with retries, the Go service publishes `stock.changed` events, Laravel Reverb pushes changes to browsers over WebSocket, and a React web client with an administrator dashboard consumes every endpoint.
 
