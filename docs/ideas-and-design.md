@@ -2,7 +2,7 @@
 
 This page explains what we built in each requirement and why we made the choices we did. It is the page to read before the others if you want the big picture.
 
-[Repository](../README.md) · [Documentation](README.md) · [Environment setup](environment-setup.md) · [Requirement 1](requirement-1.md) · [Requirements 2 and 3](requirement-2-3.md) · [Requirement 4](requirement-4.md) · [Requirement 5](requirement-5.md) · [Commands](commands.md) · [Results](results.md) · [Problems and solutions](problems-and-solutions.md) · [Troubleshooting](troubleshooting.md)
+[Repository](../README.md) · [Documentation](README.md) · [Environment setup](environment-setup.md) · [Environments](environments.md) · [Tools reference](tools-reference.md) · [Testing guide](testing-guide.md) · [Requirement 1](requirement-1.md) · [Requirements 2 and 3](requirement-2-3.md) · [Requirement 4](requirement-4.md) · [Requirement 5](requirement-5.md) · [Requirement 6](requirement-6.md) · [Commands](commands.md) · [Results](results.md) · [Problems and solutions](problems-and-solutions.md) · [Troubleshooting](troubleshooting.md) · [Complete reference](complete-reference.md)
 
 Every requirement builds on the one before it. The old API routes (`/api/v1` to `/api/v3`) keep working exactly as they did, and new behavior arrives on new paths. That way a later step never breaks an earlier one.
 
@@ -92,6 +92,18 @@ The cart has a similar problem. Two quick changes that land on different copies 
 A few smaller decisions matter too. Every response carries an `X-Served-By` header so you can see which copy answered, which is how we proved the distribution. nginx does not retry a `POST` that has already been sent, so a failed order is never repeated on another copy and turned into two orders. A one-shot `migrate` service runs the migrations once instead of three copies racing. All copies share the same `APP_KEY` and `JWT_SECRET`, so a token from one is valid on the others.
 
 Details: [scaling](../FReq_05/docs/scaling.md), [architecture](../FReq_05/docs/architecture.md), [load testing](../FReq_05/docs/load-testing.md).
+
+## Requirement 6: knowing what the system is doing
+
+Three copies of the API, workers and a Go service are hard to understand by reading their output one by one. Requirement 6 answers four questions and nothing more: is it up, is it fast, is it failing, and what happened to this one request.
+
+- Metrics answer the first three, per instance, so a single sick copy is visible. Latency is a histogram because the slow tail is what users feel.
+- Three alerts are enough to start. Each has its reason written next to its number, so the next person can change it for a reason and not by guesswork.
+- An alert that nobody sees is not an alert. The log and the admin page always work and need no secret. Gmail and Telegram are added when the owner provides credentials, and an empty setting never breaks the start.
+- One correlation id is created at the edge and follows the request into Laravel, the Go service and the queue, which turns a search across five logs into a search for one string.
+- Secrets are masked before a line is written, because a log is read by more people than a database is.
+
+Details: [monitoring](../FReq_06/docs/monitoring.md), [alerting](../FReq_06/docs/alerting.md), [logging and tracing](../FReq_06/docs/logging-and-tracing.md).
 
 ## What this design does not solve
 

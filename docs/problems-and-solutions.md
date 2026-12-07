@@ -2,7 +2,7 @@
 
 Nothing worked on the first try, and a lot of what we learned came from fixing things. This page tells those stories: what went wrong, why, and what we did about it. If something is broken for you right now, [troubleshooting.md](troubleshooting.md) is organised by symptom and is faster to search.
 
-[Repository](../README.md) · [Documentation](README.md) · [Ideas and design](ideas-and-design.md) · [Environment setup](environment-setup.md) · [Requirement 1](requirement-1.md) · [Requirements 2 and 3](requirement-2-3.md) · [Requirement 4](requirement-4.md) · [Requirement 5](requirement-5.md) · [Commands](commands.md) · [Results](results.md) · [Troubleshooting](troubleshooting.md)
+[Repository](../README.md) · [Documentation](README.md) · [Ideas and design](ideas-and-design.md) · [Environment setup](environment-setup.md) · [Environments](environments.md) · [Tools reference](tools-reference.md) · [Testing guide](testing-guide.md) · [Requirement 1](requirement-1.md) · [Requirements 2 and 3](requirement-2-3.md) · [Requirement 4](requirement-4.md) · [Requirement 5](requirement-5.md) · [Requirement 6](requirement-6.md) · [Commands](commands.md) · [Results](results.md) · [Troubleshooting](troubleshooting.md) · [Complete reference](complete-reference.md)
 
 ## Problems the design had to solve
 
@@ -96,6 +96,25 @@ These all happened on a Windows machine the first time we ran the project. They 
 **Leftover Laravel comments.** Nineteen framework files still had default comments. We removed them with the PHP tokenizer and checked that the code tokens were identical before and after.
 
 **Documentation that was out of date.** Several pages still said Docker had never been run. They were rewritten with the real results, and each claim now names its evidence.
+
+## Requirement 6
+
+| Problem | Cause | Solution |
+| --- | --- | --- |
+| `/metrics` answered 500 on a machine without APCu | The metric store used APCu functions directly | A `MetricStore` interface with an APCu and an in-memory implementation, chosen at start. See [monitoring.md](../FReq_06/docs/monitoring.md) |
+| The alert labels were lost in the webhook | The validated array drops nested keys that are not listed | The controller reads the original `alerts` input after validating it |
+| A test spy on the logger made the webhook return 500 | The spy replaced the facade that the formatter needed | The test sends the log through the real `stderr` channel to a temporary file and reads it back |
+| One threshold guess was wrong at first | A rule tied to a queue label that the aggregated RabbitMQ metric does not have | The rule sums `rabbitmq_queue_messages_ready` for every queue, and the reason is written next to the value |
+| A single 5xx on an idle instance would ring the alert | A ratio is huge when the denominator is tiny | A second condition requires more than 0.05 requests per second |
+| An Alertmanager configuration with blank credentials refuses to start | Empty variables were substituted into a fixed template | The configuration is generated at start and a receiver exists only when its variables are complete |
+| A leaked Gmail app password in an archive | A real secret was copied with the project | The old password must be revoked. The new one lives only in `.env`, which `.gitignore` excludes, and the template carries no value |
+| A client could forge or flood log lines through the correlation header | The header was copied into the logs unchecked | nginx and Laravel accept only `^[A-Za-z0-9._:-]{8,64}$` and replace anything else |
+| The correlation id as a Loki label would create one stream per request | Labels need a small set of values | The id is stored as structured metadata, and only `level` is a label |
+| `POST` to an unknown v5 path answered 405 in a test | The fallback route handles `GET` only | The test uses `GET` for the not-found check |
+| The trace panel of the logs dashboard grew by five lines at every refresh | The panel searched the logs of Loki and Grafana, which contain its own query text, and Alloy shipped them back | The query excludes `loki`, `grafana`, `alloy`, `prometheus` and `alertmanager`. See [run-log.md](../FReq_06/docs/run-log.md#defects-found-while-running) |
+| The queue alert, a warning, was never mailed | The email route matched `critical` only | The route matches `critical` and `warning`, and `ALERT_SMTP_REQUIRE_TLS` lets alert mail go to Mailpit |
+| Neither alert mail nor order mail reached Mailpit | An older `.env` without the `ALERT_*` lines, `MAIL_MAILER=log`, Mailpit behind a profile, and an email receiver that demanded credentials | Mailpit always runs, the defaults point to it, and the receiver needs only the recipient. See [run-log.md](../FReq_06/docs/run-log.md#alerts-and-order-mail-in-mailpit) |
+| `proof-2` looked failed | The alert list was read after the alert resolved | The admin page keeps the history, which is the evidence |
 
 ## What is still open
 
