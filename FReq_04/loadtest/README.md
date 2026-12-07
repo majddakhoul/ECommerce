@@ -11,7 +11,7 @@
 <img src="https://img.shields.io/badge/license-MIT-green" alt="MIT License">
 </p>
 
-[Repository](../../README.md) · [Requirement 1](../../FReq_01/README.md) · [Requirements 2 and 3](../../FReq_02_03/README.md) · [Requirement 4](../README.md) · [Requirement 5](../../FReq_05/README.md)
+[Repository](../../README.md) · [Requirement 1](../../FReq_01/README.md) · [Requirements 2 and 3](../../FReq_02_03/README.md) · [Requirement 4](../README.md) · [Requirement 5](../../FReq_05/README.md) · [Requirement 6](../../FReq_06/README.md)
 
 The k6 scripts of requirements 2 and 3 are in [FReq_02_03/loadtest](../../FReq_02_03/loadtest/README.md). This folder holds the script of requirement 4.
 
@@ -61,4 +61,4 @@ Compare `latency_place_order` (median and 95th percentile) and `orders_created`.
 
 ## License
 
-This project is released under the [MIT License](../../LICENSE). Copyright (c) 2026 Majd AlDakhoul.
+This project is released under the [MIT License](../../LICENSE).
